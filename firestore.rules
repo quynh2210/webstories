@@ -1,0 +1,106 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isOwner(userId);
+      
+      match /bookmarks/{storyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /history/{storyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /notifications/{notifId} {
+        allow read, update, delete: if isOwner(userId);
+        allow create: if isSignedIn(); // Allow others to send notifications
+      }
+      
+      match /reading_lists/{listId} {
+        allow read: if isOwner(userId) || resource.data.isPublic == true;
+        allow write: if isOwner(userId);
+        
+        match /stories/{storyId} {
+           allow read: if isOwner(userId) || get(/databases/$(database)/documents/users/$(userId)/reading_lists/$(listId)).data.isPublic == true;
+           allow write: if isOwner(userId);
+        }
+      }
+      
+      match /followers/{followerId} {
+        allow read: if true;
+        allow write: if isSignedIn();
+      }
+      
+      match /following/{followingId} {
+        allow read: if true;
+        allow write: if isOwner(userId);
+      }
+    }
+
+    // Stories Collection
+    match /stories/{storyId} {
+      allow read: if resource.data.status == 'published' || isOwner(resource.data.authorId);
+      allow create: if isSignedIn();
+      allow update, delete: if isOwner(resource.data.authorId);
+      
+      match /chapters/{chapterId} {
+        allow read: if (get(/databases/$(database)/documents/stories/$(storyId)).data.status == 'published' && resource.data.status == 'published') 
+                    || isOwner(get(/databases/$(database)/documents/stories/$(storyId)).data.authorId);
+        allow write: if isOwner(get(/databases/$(database)/documents/stories/$(storyId)).data.authorId);
+        
+        match /comments/{commentId} {
+          allow read: if true;
+          allow create: if isSignedIn();
+          allow update, delete: if isOwner(resource.data.userId);
+        }
+      }
+      
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isSignedIn();
+        allow update, delete: if isOwner(resource.data.userId);
+      }
+      
+      match /subscribers/{userId} {
+        allow read: if true;
+        allow write: if isOwner(userId);
+      }
+    }
+
+    // Featured Stats & API Stats (Publicly incrementable)
+    match /featured_stats/{storyId} {
+      allow read: if true;
+      allow write: if true; // In a real app, you'd want to rate limit or use a cloud function
+    }
+    
+    match /stories_api/{storyId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Chat System
+    match /chats/{chatId} {
+      allow read, write: if isSignedIn() && request.auth.uid in resource.data.participants;
+      allow create: if isSignedIn();
+      
+      match /messages/{messageId} {
+        allow read: if isSignedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow create: if isSignedIn() && request.auth.uid == request.resource.data.senderId;
+      }
+    }
+  }
+}

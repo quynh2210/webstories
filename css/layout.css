@@ -1,0 +1,169 @@
+/* css/layout.css */
+
+/* App Shell Structure */
+.sidebar {
+    display: none !important; /* Mobile first: hide sidebar */
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-4);
+    height: 60px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo, .logo-mobile {
+    font-family: var(--font-reader);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    color: var(--primary);
+}
+
+.topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Mobile Dropdown Menu */
+.dropdown-wrapper {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: var(--space-2);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: none;
+    flex-direction: column;
+    min-width: 180px;
+    z-index: var(--z-dropdown);
+    overflow: hidden;
+    animation: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top right;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: var(--text-sm);
+    transition: background 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background: var(--bg-hover);
+}
+
+main#app-root {
+    flex: 1;
+    padding: var(--space-4);
+    /* Remove padding bottom since we don't have bottom nav anymore */
+}
+
+@keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Desktop Breakpoint (min-width: 768px) */
+@media (min-width: 768px) {
+    body {
+        display: flex;
+    }
+
+    .topbar, .bottom-nav {
+        display: none !important; /* Hide mobile elements */
+    }
+
+    .sidebar {
+        display: flex !important;
+        flex-direction: column;
+        width: 180px; /* Slimmer elegant sidebar */
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        background-color: var(--bg-surface);
+        border-right: 1px solid var(--border-color);
+        y: var(--z-sticky);
+    }
+
+    .sidebar-header {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        padding: 0 var(--space-4);
+    }
+
+    .sidebar-nav {
+        flex: 1;
+        padding: var(--space-4) 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .sidebar .nav-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: 10px 20px;
+        color: var(--text-secondary);
+        font-weight: 600;
+        margin: 0 8px;
+        border-radius: var(--radius-lg);
+        transition: all 0.2s ease;
+    }
+
+    .sidebar .nav-item:hover {
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+    }
+
+    .sidebar .nav-item.active {
+        background: var(--grad-primary);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+    .sidebar .nav-item.active .material-symbols-outlined {
+        color: #fff;
+    }
+
+    .sidebar-footer {
+        padding: var(--space-4);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .main-wrapper {
+        flex: 1;
+        width: calc(100% - 180px);
+    }
+
+    main#app-root {
+        padding: var(--space-6) var(--space-8);
+    }
+}

@@ -1,0 +1,184 @@
+/* css/variables.css */
+:root {
+    /* --- SPACING SYSTEM --- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    /* --- BORDER RADIUS --- */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+
+    /* --- Z-INDEX --- */
+    --z-drawer: 1000;
+    --z-modal: 2000;
+    --z-toast: 3000;
+
+    /* --- TYPOGRAPHY (Original UI Fonts) --- */
+    --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-reader: 'Merriweather', serif;
+
+    /* --- SEMANTIC --- */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* --- SHADOWS --- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+/* --- LIGHT THEME --- */
+body.theme-light {
+    --primary: #6366f1;
+    --bg-main: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-secondary: #f1f5f9;
+    --bg-hover: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --grad-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --grad-btn: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --nav-active-bg: #eff6ff;
+}
+
+/* --- DEEP DARK (Default) --- */
+body.theme-dark {
+    --primary: #6366f1;
+    --bg-main: #000000;
+    --bg-surface: #0a0a0a;
+    --bg-secondary: #141414;
+    --bg-hover: #1f1f1f;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #52525b;
+    --border-color: #262626;
+    --grad-primary: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --grad-btn: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --nav-active-bg: #262626;
+}
+
+/* --- PREMIUM THEMES - COLORS ONLY --- */
+body.theme-sunlight {
+    --primary: #fbbf24;
+    --bg-main: #1d1c13;
+    --bg-surface: #0e0d0a; --bg-secondary: #17150d; --bg-hover: #1c1a12;
+    --text-primary: #fef3c7; --text-secondary: #f59e0b; --border-color: #2d260d;
+    --grad-btn: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    --nav-active-bg: #262215;
+}
+
+body.theme-cyber {
+    --primary: #06b6d4;
+    --bg-main: #101b1f;
+    --bg-surface: #050b0c; --bg-secondary: #0a1112; --bg-hover: #0c1517;
+    --text-primary: #bae6fd; --text-secondary: #0ea5e9; --border-color: #164e63;
+    --grad-btn: linear-gradient(135deg, #06b6d4 0%, #0369a1 100%);
+    --nav-active-bg: #0d1e22;
+}
+
+body.theme-lava {
+    --primary: #ef4444;
+    --bg-main: #240303;
+    --bg-surface: #0c0505; --bg-secondary: #140a0a; --bg-hover: #1c0d0d;
+    --text-primary: #fecaca; --text-secondary: #f87171; --border-color: #450a0a;
+    --grad-btn: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+    --nav-active-bg: #220d0d;
+}
+
+body.theme-forest {
+    --primary: #10b981;
+    --bg-main: #11180b;
+    --bg-surface: #050c08; --bg-secondary: #0a140f; --bg-hover: #0a1a12;
+    --text-primary: #a7f3d0; --text-secondary: #34d399; --border-color: #064e3b;
+    --grad-btn: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --nav-active-bg: #11221a;
+}
+
+body.theme-royal {
+    --primary: #a855f7;
+    --bg-main: #1d071c;
+    --bg-surface: #0c0512; --bg-secondary: #140a1c; --bg-hover: #180d26;
+    --text-primary: #e9d5ff; --text-secondary: #c084fc; --border-color: #3b0764;
+    --grad-btn: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    --nav-active-bg: #210d32;
+}
+
+body.theme-midnight-rose {
+    --primary: #f43f5e;
+    --bg-main: #120505;
+    --bg-surface: #0c0508; --bg-secondary: #170b10; --bg-hover: #1c0d15;
+    --text-primary: #fecdd3; --text-secondary: #fb7185; --border-color: #4c0519;
+    --grad-btn: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    --nav-active-bg: #26111a;
+}
+
+/* --- RE-IMPLEMENTING GLOBAL COMPONENT STYLES --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: var(--grad-btn) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.hero-banner {
+    background: var(--grad-btn) !important;
+    color: #ffffff !important;
+    padding: 3rem 2rem;
+    border-radius: var(--radius-xl);
+    text-align: center;
+}
+
+.sidebar-nav .nav-item.active {
+    background: var(--nav-active-bg) !important;
+    color: var(--primary) !important;
+    border-left: 4px solid var(--primary) !important;
+    font-weight: 800;
+}
+
+.tabs .tab-btn.active {
+    color: var(--primary) !important;
+    border-bottom: 2px solid var(--primary) !important;
+    font-weight: 800;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+}
+
+.icon-btn:hover {
+    color: var(--primary);
+    background: var(--bg-hover);
+}

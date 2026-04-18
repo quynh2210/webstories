@@ -1,0 +1,82 @@
+/* css/reader.css */
+
+.reader-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-4);
+    font-family: var(--font-reader);
+    transition: all 0.3s ease;
+}
+
+/* Custom Settings */
+body.reader-font-sans .reader-container {
+    font-family: var(--font-ui);
+}
+
+body.reader-font-serif .reader-container {
+    font-family: var(--font-reader);
+}
+
+/* Reader Typography */
+.reader-content {
+    font-size: 1.125rem; /* default */
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+.reader-content p {
+    margin-bottom: 1.5em;
+    text-indent: 1.5em; /* Traditional book feel */
+}
+
+/* Focus mode overrides */
+body.focus-mode header,
+body.focus-mode aside,
+body.focus-mode nav.bottom-nav {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+body.focus-mode aside {
+    transform: translateX(-100%);
+}
+
+body.focus-mode nav.bottom-nav {
+    transform: translateY(100%);
+}
+
+body.focus-mode main#app-root {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Reader Menu Toolbar */
+.reader-toolbar {
+    position: fixed;
+    bottom: 80px; /* Above mobile bottom nav if not focus mode */
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-surface);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    gap: var(--space-4);
+    z-index: var(--z-modal);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.reader-toolbar.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* In focus mode, lower it */
+body.focus-mode .reader-toolbar {
+    bottom: var(--space-4);
+}

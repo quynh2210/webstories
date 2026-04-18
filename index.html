@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nền tảng Truyện Cộng đồng</title>
+    <base href="/">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/reader.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Material Symbols) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+    <!-- Firebase SDKs (v10 modular via CDN) -->
+    <!-- Script type module will import Firebase inside app.js -->
+</head>
+<body class="theme-dark">
+    <!-- App Shell: Sidebar cho Desktop -->
+    <aside id="desktop-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">Stories</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item" data-link>
+                <span class="material-symbols-outlined">home</span>
+                <span class="label">Home</span>
+            </a>
+            <a href="/explore" class="nav-item" data-link>
+                <span class="material-symbols-outlined">explore</span>
+                <span class="label">Explore</span>
+            </a>
+            <a href="/library" class="nav-item" data-link>
+                <span class="material-symbols-outlined">bookmarks</span>
+                <span class="label">Library</span>
+            </a>
+            <a href="/write" class="nav-item" data-link>
+                <span class="material-symbols-outlined">edit_square</span>
+                <span class="label">Write</span>
+            </a>
+            <a href="/chat" class="nav-item" data-link>
+                <span class="material-symbols-outlined">chat</span>
+                <span class="label">Messages</span>
+            </a>
+            <a href="/notifications" class="nav-item" data-link style="position:relative;">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="label">Notifications</span>
+                <span id="notif-dot-desktop" style="display:none; position:absolute; top:12px; left:32px; width:8px; height:8px; background:var(--danger); border-radius:50%; border:2px solid var(--bg-surface);"></span>
+            </a>
+            <a href="/store" class="nav-item" data-link>
+                <span class="material-symbols-outlined">palette</span>
+                <span class="label">Store</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div id="desktop-user-profile" class="user-profile-widget">
+               <a href="/login" class="btn btn-primary" data-link>Log In</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <!-- App Shell: Topbar cho Mobile -->
+        <header id="mobile-topbar" class="topbar" style="height: 60px; padding: 0 1rem; position: sticky; top: 0; z-index: 1000; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); align-items: center; justify-content: space-between;">
+            <div class="topbar-left">
+                <a href="/" class="logo-mobile" data-link style="font-size: 1.25rem; font-weight: 800; color: var(--primary); font-family: 'Merriweather', serif;">Stories</a>
+            </div>
+            <div class="topbar-nav" style="display: flex; align-items: center; gap: 8px;">
+                <!-- Filled dynamically by app.js -->
+            </div>
+        </header>
+
+        <!-- Nội dung chính render bởi Router -->
+        <main id="app-root"></main>
+    </div>
+
+    <!-- Global UI Elements (Toasts, Modals) -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
